@@ -28,6 +28,31 @@ export const NodeTreeItem = (props) => {
         store.dispatch(actions.UI.PageTree.focus(props.nodeData.contextPath));
     }, [store, props.nodeData]);
 
+
+    const isDisabled = props.nodeData?.properties?._hidden;
+
+    let icon = null;
+
+    const hasTimeableNodeVisibility = props.nodeData?.properties?._hasTimeableNodeVisibility;
+
+    if (hasTimeableNodeVisibility) {
+        const circleColor = isDisabled ? 'error' : 'primaryBlue';
+
+        icon = (
+            <span className={cx('fa-layers fa-fw', style.iconMargin)}>
+               <Icon icon="circle" color={circleColor} />
+               <Icon icon="clock" transform="shrink-4"/>
+            </span>
+        );
+    } else if (isDisabled) {
+        icon = (
+            <span className={cx('fa-layers fa-fw', style.iconMargin)}>
+                <Icon icon="circle" color="error" />
+                <Icon icon="times" transform="shrink-4"/>
+            </span>
+        );
+    }
+
     return (
         <div
             className={nodeItemClassNames}
@@ -35,14 +60,7 @@ export const NodeTreeItem = (props) => {
             onClick={onClick}
             role="button"
         >
-            {
-                props.nodeData?.properties?._hidden ? (
-                    <span className="fa-layers fa-fw">
-                        <Icon icon="circle" color="error" transform="shrink-3"/>
-                        <Icon icon="times" transform="shrink-7"/>
-                    </span>
-                ) : null
-            }
+            {icon}
             <span className={style.nodeLabel}>
                 {props.nodeData?.label}
             </span>

@@ -37,3 +37,7 @@
     text-overflow: ellipsis;
     display: inline-block;
 }
+
+.iconMargin {
+    margin-right: 4px;
+}
